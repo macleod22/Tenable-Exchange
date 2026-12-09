@@ -19,3 +19,5 @@ MIT license proposed for release, subject to rights-holder approval before publi
 
 ## Local test and Exchange submission
 Run `python -m pip install -r requirements.txt` and `python -m unittest discover -s tests` to test the local formatter with synthetic data. This is not an end-to-end agent test. See `submission/README.md` for the Exchange publication workflow and the draft listing. Do not submit the example listing until the placeholders are replaced and the platform is tested. No outbound calls are made by the bundled code; the assistant host itself processes supplied data under its own policies.
+
+Team members: Aaron Wooten, Shawn Hawken, Vernon Tolbert
