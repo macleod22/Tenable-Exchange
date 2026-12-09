@@ -1,0 +1,3 @@
+interface:
+  display_name: "Vulnerability Remediation Orchestrator"
+  short_description: "Review Tenable and Halo findings, consolidate remediation tickets, and produce weekly action packages."

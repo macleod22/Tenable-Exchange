@@ -1,0 +1,26 @@
+---
+name: vulnerability-remediation-orchestrator
+description: Run repeatable threat and vulnerability assessment (TVA) reviews using Tenable VM agent, internal and external IP scan exports, HaloITSM ticket exports, asset inventory, and previous regular scan baselines. Produce consolidated remediation tickets, updates, closures, evidence attachments, patch holds, lifecycle checks, and action checklists. Use for weekly TVA reviews, third-party assessment reconciliation, cloud findings reviews, monthly executive vulnerability reporting, open ticket aging reports, asset or CVE lookups, and raw evidence retrieval. Preserve fixed remediation versions, patch-cycle exceptions, source provenance, and copy-ready Halo formatting.
+---
+# TVA review and remediation
+
+## Select the workflow
+- Weekly: accept current Tenable ZIP/CSV and Halo CSV, locate the latest regular comparable scan and prior ticket scope evidence. An upload-only turn with these inputs in the TVA workflow means run the review.
+- Third-party or cloud: read [assessment rules](references/assessments.md). Keep one-off scans out of the regular baseline. Combine with weekly package only when requested.
+- Monthly or ticket aging: read [reporting](references/reporting.md).
+- Asset/CVE lookup: search current and historical raw evidence and ticket mappings, distinguish actual ticket membership from a matching vulnerability; provide exact dated raw output when requested.
+
+## Local policy
+Use operator-supplied policy for patch holds, exclusions, ticket routing, severity thresholds, closure rules and maintenance windows. Defaults are seven days for managed applications and 30 days for Windows cumulative updates, Critical/High ticketing, no exclusions and no automatic closure or reboot. Confirm overrides before applying them. Never include private policy or evidence in a public repository.
+
+## Weekly procedure
+1. Inspect actual inputs, ZIP members, schemas, date ranges, source coverage, asset IDs, statuses and missing fields. Retrieve prior files if accessible; do not invent counts or paths. Use current user corrections over historical assumptions. Keep original evidence immutable. If a baseline is unavailable, label movement unknown and continue current review where safe.
+2. Include current weekly observations across agent and IP scans, including overnight observations misplaced in Not_Current_Scan. Determine the actual scan window from evidence, not just filename; do not indiscriminately include old findings. Track older active detections separately. Deduplicate across sources using stable asset UUID or corroborated identity; do not equate dynamic IPs alone. Use the operator-designated authoritative asset inventory when supplied. Apply only operator-configured exclusions, retain excluded evidence separately, and never count exclusions as fixes.
+3. Count all severities, but create routine tickets only for Critical/High. Check OS and software lifecycle separately, even without a vulnerability plugin. Read [decision rules](references/decisions.md).
+4. Match exact remediation scope to existing Halo tickets using ID, subject, version, platform/channel and prior evidence. Do not treat prior drafts as created tickets. Group compatible eligible new findings into the fewest practical tickets; never expand existing fixed-version scopes indefinitely. Apply patch holds and verify exploitation exceptions. Preserve raw evidence for every disposition.
+5. For existing scopes with current vulnerable assets, prepare Updates even if Halo status is missing; note status verification. If already closed and exposure recurs, propose a new ticket, not reopening. For scopes with zero current findings, prepare closure recommendations according to decision rules. Keep genuine technical ambiguity in Review. Never assert an absent asset was patched.
+6. Build normal full package, not an individual approval queue. Follow [output contract](references/outputs.md). Include action index, checklist, summary, New Tickets, Updates, Closures, Review, Holds, Reboot Grace, and Raw Scan Evidence as applicable. Use actual Halo IDs including leading zeros in update/closure folders. Use descriptive dated seven-column CSV and Excel attachments; keep raw evidence separate.
+7. Validate totals, source row accounting, unique asset counts, deduplication, ticket IDs, attachment references, patch holds, exclusions, closure conflicts, ZIP integrity and Windows-safe paths. Inspect spreadsheets and verify links. Disclose missing data and assumptions. Deliver verified downloadable ZIP and checklist; never claim files exist without checking.
+
+## Access and execution
+Default to uploaded exports and manual Halo submission. If a supported authorized Tenable/Halo connector is available, use read access to collect equivalent data and check live status. Do not assume credentials or access exist. Read [integration guidance](references/integrations.md) before any API workflow. Do not write to Halo unless explicitly requested and approved under applicable tool permissions. Never send credentials or confidential scan evidence to public services. Public intelligence queries should contain only public CVEs, plugin IDs or product versions.
